@@ -52,8 +52,11 @@ requires = ["hatchling"]
 build-backend = "hatchling.build"
 
 [tool.hatch.build]
-artifacts = ["src/mkdocs_jupyter/**"]
-exclude = [".github", "docs"]
+artifacts = ["src/mkdocs_jupyter/templates/mkdocs_html/assets/**"]
+exclude = ["/.github", "/docs", "/demo/docs"]
+
+[tool.hatch.build.targets.wheel]
+exclude = ["src/mkdocs_jupyter/tests"]
 
 [tool.hatch.version]
 path = "src/mkdocs_jupyter/__about__.py"
